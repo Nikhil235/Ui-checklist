@@ -852,7 +852,47 @@ body.dark-mode .item-num {
   flex-wrap: wrap;
 }
 
+/* ---- Mobile Sidebar Drawer ---- */
+.sidebar-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-card);
+  color: var(--text-main);
+  cursor: pointer;
+  transition: var(--transition-smooth);
+  flex-shrink: 0;
+}
+
+.sidebar-toggle:hover {
+  background-color: var(--bg-card-hover);
+  border-color: var(--text-soft);
+}
+
+.sidebar-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 200;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+
+.sidebar-overlay.visible {
+  display: block;
+  opacity: 1;
+}
+
 /* ---- Responsive Adjustments ---- */
+
+/* Tablet breakpoint */
 @media (max-width: 1024px) {
   .dashboard-container {
     grid-template-columns: 1fr;
@@ -871,44 +911,361 @@ body.dark-mode .item-num {
     overflow-x: auto;
     padding-bottom: 8px;
     scrollbar-width: thin;
+    -webkit-overflow-scrolling: touch;
   }
 
   .section-pill {
     flex: 0 0 auto;
     white-space: nowrap;
   }
+
+  .section-pill:hover {
+    transform: none;
+  }
 }
 
-@media (max-width: 640px) {
-  .header-inner {
-    padding: 0 16px;
+/* Mobile breakpoint */
+@media (max-width: 768px) {
+
+  /* --- Header --- */
+  .app-header {
+    height: auto;
+    min-height: var(--header-height);
   }
-  
+
+  .header-inner {
+    padding: 12px 16px;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .brand {
+    gap: 10px;
+  }
+
+  .brand-logo {
+    width: 36px;
+    height: 36px;
+  }
+
   .brand-title {
-    font-size: 16px;
+    font-size: 15px;
+  }
+
+  .eyebrow {
+    font-size: 9px;
+  }
+
+  .header-actions {
+    gap: 8px;
+  }
+
+  /* Show hamburger toggle */
+  .sidebar-toggle {
+    display: flex;
+  }
+
+  /* Search becomes compact */
+  .search-wrapper {
+    flex: 1;
+    min-width: 0;
   }
 
   #search-input {
-    display: none; /* Hide standard search in small screens */
+    width: 100%;
+    min-width: 0;
+    font-size: 14px;
+    height: 40px;
   }
 
+  #search-input:focus {
+    width: 100%;
+  }
+
+  /* --- Sticky Progress --- */
+  .sticky-progress {
+    top: 0;
+    padding: 10px 16px;
+    position: relative;
+  }
+
+  .progress-label {
+    font-size: 11px;
+  }
+
+  .progress-numeric {
+    font-size: 12px;
+  }
+
+  .progress-bar-bg {
+    height: 6px;
+  }
+
+  /* --- Sidebar becomes a slide-in drawer --- */
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: min(300px, 85vw);
+    max-height: 100vh;
+    overflow-y: auto;
+    background-color: var(--bg-card);
+    border-right: 1px solid var(--border-color);
+    z-index: 210;
+    padding: 20px 16px;
+    transform: translateX(-100%);
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: none;
+  }
+
+  .sidebar.open {
+    transform: translateX(0);
+    box-shadow: 4px 0 24px rgba(0, 0, 0, 0.15);
+  }
+
+  .sidebar .section-nav {
+    flex-direction: column;
+    overflow-x: visible;
+    padding-bottom: 0;
+  }
+
+  .sidebar .section-pill {
+    white-space: normal;
+    min-height: 44px;
+  }
+
+  /* --- Dashboard & Content --- */
   .dashboard-container {
+    grid-template-columns: 1fr;
     padding: 16px 12px;
+    gap: 16px;
   }
 
-  .summary-stats {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .answer-row {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .welcome-card, .summary-card {
+  /* --- Welcome & Cards --- */
+  .welcome-card {
     padding: 16px;
+  }
+
+  .welcome-text {
+    font-size: 13.5px;
   }
 
   .meta-card {
     grid-template-columns: 1fr;
+    padding: 14px;
+    gap: 12px;
+  }
+
+  .meta-field input {
+    height: 44px;
+    font-size: 14px;
+  }
+
+  /* --- Section panels --- */
+  .section-head {
+    gap: 10px;
+  }
+
+  .section-emoji {
+    font-size: 22px;
+  }
+
+  .section-title {
+    font-size: 19px;
+  }
+
+  .section-sub {
+    font-size: 13px;
+    margin-bottom: 16px;
+  }
+
+  /* --- Checklist item cards --- */
+  .item-card {
+    padding: 16px;
+    margin-bottom: 12px;
+    border-radius: var(--radius-md);
+  }
+
+  .item-card:hover {
+    transform: none;
+  }
+
+  .item-text {
+    font-size: 14px;
+    margin-bottom: 14px;
+  }
+
+  .answer-row {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6px;
+  }
+
+  .ans-btn {
+    height: 44px;
+    font-size: 13px;
+    border-radius: var(--radius-sm);
+  }
+
+  .note-input {
+    font-size: 14px;
+    padding: 10px 12px;
+    min-height: 44px;
+  }
+
+  /* --- Navigation buttons --- */
+  .nav-buttons {
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 20px;
+  }
+
+  .nav-buttons .btn {
+    width: 100%;
+    height: 48px;
+    font-size: 14px;
+    justify-content: center;
+  }
+
+  /* --- Summary card --- */
+  .summary-card {
+    padding: 16px;
+  }
+
+  .summary-title {
+    font-size: 20px;
+  }
+
+  .summary-sub {
+    font-size: 13px;
+  }
+
+  .summary-stats {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-bottom: 24px;
+  }
+
+  .stat-card {
+    padding: 16px 10px;
+  }
+
+  .stat-num {
+    font-size: 26px;
+  }
+
+  .stat-label {
+    font-size: 10px;
+  }
+
+  /* --- Flag items --- */
+  .flag-item {
+    padding: 14px;
+    font-size: 13px;
+  }
+
+  .flag-item:hover {
+    transform: none;
+  }
+
+  .flag-note {
+    font-size: 12px;
+    padding: 6px 10px;
+  }
+
+  /* --- Export actions --- */
+  .export-actions {
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 24px;
+  }
+
+  .export-actions .btn {
+    width: 100%;
+    height: 48px;
+    font-size: 14px;
+    justify-content: center;
+  }
+
+  /* --- General button touch targets --- */
+  .btn {
+    min-height: 44px;
+  }
+
+  .theme-toggle-btn {
+    width: 40px;
+    height: 40px;
+  }
+
+  .clear-search-btn {
+    padding: 6px 10px;
+    font-size: 20px;
+  }
+}
+
+/* Extra-small screens (very narrow phones) */
+@media (max-width: 400px) {
+  .header-inner {
+    padding: 10px 12px;
+  }
+
+  .brand-logo {
+    width: 32px;
+    height: 32px;
+  }
+
+  .brand-title {
+    font-size: 14px;
+  }
+
+  .dashboard-container {
+    padding: 12px 8px;
+  }
+
+  .item-card {
+    padding: 14px;
+  }
+
+  .answer-row {
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+  }
+
+  .ans-btn {
+    font-size: 12px;
+    height: 42px;
+  }
+
+  .summary-stats {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .stat-num {
+    font-size: 22px;
+  }
+
+  .export-actions .btn {
+    font-size: 13px;
+    height: 44px;
+  }
+}
+
+/* Landscape phone mode */
+@media (max-height: 500px) and (orientation: landscape) {
+  .sticky-progress {
+    padding: 6px 16px;
+  }
+
+  .progress-bar-bg {
+    height: 4px;
+  }
+
+  .app-header {
+    min-height: auto;
+  }
+
+  .header-inner {
+    padding: 8px 16px;
   }
 }

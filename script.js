@@ -216,6 +216,41 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
   
+  // Mobile Sidebar Drawer toggle
+  const sidebarToggle = document.getElementById("sidebar-toggle");
+  const sidebar = document.querySelector(".sidebar");
+  const sidebarOverlay = document.getElementById("sidebar-overlay");
+
+  function openSidebar() {
+    if (sidebar) sidebar.classList.add("open");
+    if (sidebarOverlay) sidebarOverlay.classList.add("visible");
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeSidebar() {
+    if (sidebar) sidebar.classList.remove("open");
+    if (sidebarOverlay) sidebarOverlay.classList.remove("visible");
+    document.body.style.overflow = "";
+  }
+
+  if (sidebarToggle) {
+    sidebarToggle.addEventListener("click", () => {
+      const isOpen = sidebar && sidebar.classList.contains("open");
+      if (isOpen) {
+        closeSidebar();
+      } else {
+        openSidebar();
+      }
+    });
+  }
+
+  if (sidebarOverlay) {
+    sidebarOverlay.addEventListener("click", closeSidebar);
+  }
+
+  // Expose closeSidebar globally so nav pills can call it
+  window._closeMobileSidebar = closeSidebar;
+  
   // Final render initialization
   buildNav();
   buildSections();
@@ -250,6 +285,7 @@ function buildNav() {
     pill.onclick = () => {
       clearSearchInput();
       showSection(si);
+      if (window._closeMobileSidebar) window._closeMobileSidebar();
     };
     nav.appendChild(pill);
   });
@@ -261,6 +297,7 @@ function buildNav() {
   summaryPill.onclick = () => {
     clearSearchInput();
     showSection("summary");
+    if (window._closeMobileSidebar) window._closeMobileSidebar();
   };
   nav.appendChild(summaryPill);
 }
